@@ -1,0 +1,45 @@
+@import url("https://fonts.googleapis.com/css?family=Inter");
+
+/* Global font consistency */
+* {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  height: 100%;
+  overflow: hidden !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+h2,
+h3 {
+  font-size: 1.1rem !important;
+}
+hr {
+  margin: 0.5rem 0 !important;
+}
+p {
+  margin-bottom: 0px !important;
+}
+p,
+strong,
+li,
+label {
+  font-size: 12px !important;
+}
+code {
+  font-family:
+    source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+/* Bootstrap font overrides to ensure consistency */
+.btn, .form-control, .form-select, .input-group-text, .dropdown-item, .nav-link, .navbar-brand, .card-title, .card-text, .alert, .badge, .list-group-item, .accordion-button, .accordion-body, .modal-title, .modal-body, .popover-title, .popover-body, .tooltip-inner {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif !important;
+}
+
+/* Ensure all text elements use the consistent font */
+h1, h2, h3, h4, h5, h6, p, span, div, a, label, input, textarea, select, button {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}

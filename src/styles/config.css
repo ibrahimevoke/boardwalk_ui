@@ -1,0 +1,115 @@
+.config-items {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0 10px;
+}
+
+ul.config-list {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 5px;
+}
+
+li.config-list-item {
+  list-style: none;
+  padding: 0 7px;
+  font-weight: 600;
+}
+
+li.config-list-item > .config-list-item-link {
+  text-decoration: none;
+  color: #2c3e50;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  transition: color 0.2s ease;
+}
+
+li.config-list-item > .config-list-item-link:hover {
+  color: #34495e;
+}
+
+.menu-config-icon {
+  display: none;
+}
+
+.bot-info {
+  display: inline-flex;
+  gap: 5px;
+}
+
+@media (max-width: 600px) {
+  .menu-config-icon {
+    display: block;
+    cursor: pointer;
+  }
+
+  .nav-elements {
+    position: absolute;
+    right: 0;
+    z-index: 1;
+    top: 50px;
+    background-color: #ffffff;
+    border: 1px solid #d3caca;
+    width: 0px;
+    height: calc(100vh - 50px);
+    transition: all 0.3s ease-in;
+    overflow: hidden;
+  }
+
+  .nav-elements.active {
+    width: 270px;
+  }
+
+  .nav-elements ul.config-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nav-elements ul li {
+    margin-right: unset;
+    margin-top: 22px;
+  }
+}
+
+.bot-additional-func {
+  cursor: pointer;
+  position: relative;
+  bottom: -2px;
+}
+
+.back-icon {
+  position: relative;
+  bottom: 1px;
+  right: 2px;
+}
+
+.back-btn,
+.back-btn:hover,
+.back-btn:active {
+  color: #2c3e50;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 20px;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.back-btn:hover,
+.back-btn:active {
+  color: #34495e;
+  text-decoration: underline;
+}
+
+.bot-name-config-item {
+  color: #1d1d1f;
+  font-size: 16px;
+  line-height: 30px;
+  font-weight: 600;
+}

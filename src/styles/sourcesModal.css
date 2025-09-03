@@ -1,0 +1,364 @@
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4); /* slightly darker to match second image */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+/* Modal Box */
+.modal-content {
+  background: white;
+  padding: 24px;
+  border-radius: 8px;
+  max-width: 800px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 2px 14px rgba(0,0,0,0.2);
+  font-family: Arial, sans-serif;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Heading */
+.modal-content h3 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+/* Metadata Section */
+.metadata {
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-family: monospace;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  border: 1px solid #e5e7eb;
+}
+
+.meta-heading {
+    color: #666666;
+    font-size: 0.9rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Content Section */
+.content {
+  margin-bottom: 20px;
+  background: #fff;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  font-size: 0.95rem;
+}
+
+/* Close Button - bottom right */
+.close-btn {
+  align-self: flex-end;
+  background-color: #ffffff; /* Bootstrap blue */
+  color: #0056b3;
+  border: none;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+.bookmark-icon {
+  width: 20px; /* bigger than default */
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Sources Display Styling */
+.sources-section {
+  margin-top: 16px;
+  padding: 12px 0;
+  border-top: 1px solid #f0f0f0;
+}
+
+.sources-label {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 8px;
+  font-weight: 500;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.sources-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.source-pill {
+  padding: 6px 12px;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.2;
+  user-select: none;
+}
+
+.source-pill:hover {
+  background-color: #f3f4f6;
+  border-color: #9ca3af;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.source-pill:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.source-pill:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Responsive design for sources */
+@media screen and (max-width: 768px) {
+  .sources-container {
+    gap: 6px;
+  }
+  
+  .source-pill {
+    padding: 5px 10px;
+    font-size: 0.7rem;
+    max-width: 150px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .sources-section {
+    margin-top: 12px;
+    padding: 8px 0;
+  }
+  
+  .sources-label {
+    font-size: 0.8rem;
+    margin-bottom: 6px;
+  }
+  
+  .source-pill {
+    padding: 4px 8px;
+    font-size: 0.65rem;
+    max-width: 120px;
+  }
+}
+
+/* Source Modal Styling */
+.source-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.source-modal-footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+}
+
+.source-modal {
+  background: white;
+  border: none;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  max-width: 650px;
+  width: 100%;
+  max-height: 80vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.source-modal-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 10px 0 0 10px;
+  /* border-bottom: 1px solid #e5e7eb; */
+  /* background-color: #f9fafb; */
+}
+
+.source-modal-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  /* color: #111827; */
+  /* font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; */
+}
+
+.source-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.source-modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+.source-modal-close:hover {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+.source-modal-content {
+  padding: 0 10px 10px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.source-content h4,
+.source-metadata h4 {
+  margin: 0 0 12px 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #374151;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.source-content p {
+  margin: 0 0 16px 0;
+  line-height: 1.6;
+  color: #4b5563;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.source-metadata {
+  margin-top: 15px;
+}
+
+.source-metadata pre {
+  background-color: #f3f4f6;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.80rem;
+  max-width: 600px;
+  line-height: 1.5;
+  /* color: #374151; */
+  color: #333333; 
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  /* font-family: "Courier New", Courier, monospace;  */
+  border-bottom: 1px solid #5e5e64;
+  box-shadow: 0 4px 6px rgba(11, 11, 11, 0.1); 
+  white-space: pre-wrap; 
+}
+
+.source-content pre {
+  background-color: #f3f4f6;
+  padding: 16px;
+  max-width: 600px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.6;
+  /* color: #374151; */
+  color: #000000; 
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* font-family: "Courier New", Courier, monospace;  */
+  border-bottom: 1px solid #5e5e64;
+  box-shadow: 0 4px 6px rgba(11, 11, 11, 0.1); 
+  white-space: pre-wrap; 
+}
+
+/* Responsive modal design */
+@media screen and (max-width: 640px) {
+  .source-modal {
+    margin: 20px;
+    max-height: calc(100vh - 40px);
+  }
+  
+  .source-modal-header {
+    padding: 16px 20px;
+  }
+  
+  .source-modal-header h3 {
+    font-size: 1.125rem;
+  }
+  
+  .source-modal-content {
+    padding: 20px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .source-modal-overlay {
+    padding: 10px;
+  }
+  
+  .source-modal {
+    margin: 10px;
+    max-height: calc(100vh - 20px);
+  }
+  
+  .source-modal-header {
+    padding: 12px 16px;
+  }
+  
+  .source-modal-content {
+    padding: 16px;
+  }
+}
+
+.source-link {
+  color: #1d1d1f;
+  text-decoration: none;
+}
+
+.source-link:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,556 @@
+/* Main sidebar wrapper */
+.history-wrapper {
+    display: flex;
+    z-index: 1100;
+    width: 250px;
+    padding: 4px 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    align-self: stretch;
+    background: #f9f9f9;
+    height: 90vh;
+    flex-shrink: 0;
+}
+
+.history-wrapper.collapsed {
+  width: 50px;
+  padding: 10px 5px;
+}
+
+/* Scrollable section */
+.history-section {
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 100%;
+  padding-bottom: 0.5rem;
+}
+
+/* Top icon section */
+.side-logo-icons {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* New chat button */
+.new-chat { 
+    border: none;
+    /* background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    border: 2px solid #2c3e50; */
+    /* padding: 10px 18px; */
+    border-radius: 12px;
+    font-size: 14px;
+    cursor: pointer;
+    /* transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(44, 62, 80, 0.25); */
+    display: flex;
+    align-items: center;
+    gap: 10px;  
+}
+
+/* .new-chat:hover {
+    background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(44, 62, 80, 0.35);
+}
+
+.new-chat:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(27, 40, 58, 0.2);
+} */
+.btn-group>.btn:not(:last-child):not(.dropdown-toggle) {
+  margin-right: 10px;
+}
+.sidebar-config-panel .btn-primary {
+  border: 2px solid #055D93 !important;
+  color: #055D93 !important;
+  font-weight: 500;
+  
+}
+.sidebar-config-panel .config-tabs {
+  border-bottom: none !important;
+}
+.sidebar-config-panel .config-accordion .accordion-button:not(.collapsed) {
+  background: none !important;
+  color:#000 !important;
+      box-shadow: none !important;
+}
+.new-chat-text {
+    color: #055D93;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 21px;
+    letter-spacing: 0.02em;
+    margin-left: -4px;
+    /* font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif; */
+}
+
+/* Collapse icon */
+.collapsible-icon img {
+ width: 35px;
+    height: 35px;
+    cursor: pointer;
+    margin-top: -25px;
+}
+
+.toggle-history {
+  transition: background-color 0.3s ease;
+}
+
+/* Chat list items */
+.date-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.query-text {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-right: 5px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.query-text:hover,
+.query-text:active {
+  background-color: #e7e9ff;
+}
+
+.query-title {
+  color: #1d1d1f;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  padding: 5px 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 200px;
+}
+
+.chat-icon {
+  width: 16px;
+  height: 16px;
+  margin-left: 6px;
+  cursor: pointer;
+}
+
+.text-history {
+ letter-spacing: 0.32px;
+    color: #6e6e70;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    margin: 0px 0;
+}
+.configHead {
+  font-weight: 500;
+  margin-left: 8px;
+}
+/* Mobile styles */
+.mobile-hamburger {
+  display: none;
+}
+
+.mobile-close-button {
+  display: none;
+}
+
+@media screen and (max-width: 850px) {
+  .history-wrapper {
+    display: none;
+  }
+
+  .collapsible-icon {
+    display: none;
+  }
+
+  .mobile-hamburger {
+    display: inline-block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background: #fff;
+    padding: 8px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .mobile-close-button {
+    display: block;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 9999;
+    color: #333;
+  }
+
+  .history-wrapper.mobile-visible {
+    display: flex !important;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 260px;
+    height: 100vh;
+    background: #f9f9f9;
+    z-index: 1100;
+    padding: 1rem;
+    overflow-y: auto;
+  }
+}
+
+.error-message {
+  color: red;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  opacity: 0;
+  background-color: #333;
+  color: #fff;
+  font-size: 12px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  position: absolute;
+  top: 50%;
+  left: 110%;
+  transform: translateY(-50%);
+  z-index: 100;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.tooltip-container:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Sidebar Configuration Panel Styles */
+.sidebar-config-panel {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.sidebar-config-panel .configuration-panel {
+  margin-bottom: 0;
+  border: none !important;
+  border-radius: 0px;
+  overflow: hidden;
+  background-color: transparent;
+  box-shadow: none;
+  transition: all 0.3s ease;
+}
+.config-header:hover {
+    transition: none !important;
+    transform: none !important;
+}
+.sidebar-config-panel .configuration-panel.closed {
+  max-height: 50px;
+  
+}
+
+.sidebar-config-panel .configuration-panel.open {
+  max-height: 500px;
+}
+.configuration-panel.closed .config-header {    
+    border-radius: 5px;
+  }
+.sidebar-config-panel .config-header {
+        background: #055D93;
+    border: 1px solid #055D93;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: -0.02em;
+    transition: all 0.3s ease;
+    padding: 5px 15px;
+    /* justify-content: center; */
+}
+
+.sidebar-config-panel .config-body {
+    padding: 8px;
+    background: #ffffff;
+    border: 1px solid #E5E6E6;
+    
+}
+
+.sidebar-config-panel .config-tabs {
+  border-bottom: 1px solid #e5e6ea;
+  margin-bottom: 12px;
+}
+
+.sidebar-config-panel .config-tabs .btn {
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 5px !important;
+    background: none !important;
+    color: #000;
+}
+
+.sidebar-config-panel .config-accordion {
+  --bs-accordion-border-width: 0;
+  --bs-accordion-border-radius: 6px;
+  --bs-accordion-inner-border-radius: 6px;
+  --bs-accordion-btn-padding-x: 8px;
+  --bs-accordion-btn-padding-y: 6px;
+  --bs-accordion-body-padding-x: 8px;
+  --bs-accordion-body-padding-y: 8px;
+}
+
+.sidebar-config-panel .config-accordion .accordion-item {
+  border: 1px solid #e5e6ea;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  background-color: #ffffff;
+}
+
+.sidebar-config-panel .config-accordion .accordion-button {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #2c3e50;
+  padding: 8px 12px;
+  font-size: 12px;
+  transition: all 0.3s ease;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.sidebar-config-panel .config-accordion .accordion-button:not(.collapsed) {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(44, 62, 80, 0.25);
+}
+
+.sidebar-config-panel .config-accordion .accordion-button:focus {
+  box-shadow: 0 0 0 0.2rem rgba(44, 62, 80, 0.25);
+}
+
+.sidebar-config-panel .config-accordion .accordion-button::after {
+  background-size: 12px;
+}
+
+.sidebar-config-panel .config-accordion .accordion-body {
+  background-color: #ffffff;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  font-size: 11px;
+}
+
+.sidebar-config-panel .form-check-label {
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+/* Enhanced Configuration Option Layout for Sidebar */
+.sidebar-config-panel .config-option {
+     margin-bottom: 10px;
+    padding: 5px;
+    background: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar-config-panel .config-option::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background:none;
+  opacity: 0;
+  transition: none;
+}
+.heads {
+  font-weight: 500;
+}
+.sidebar-config-panel .config-option:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: none;
+}
+
+.sidebar-config-panel .config-option:hover::before {
+  opacity: 1;
+  background: none !important;
+}
+
+.sidebar-config-panel .config-option-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.sidebar-config-panel .config-label {
+  font-weight: 500;
+  color: #1B283A;
+  cursor: pointer;
+  margin: 0;
+  line-height: 1.3;
+  font-size: 12px;
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  flex: 1;
+}
+
+.sidebar-config-panel .config-label:hover {
+  color: #1B283A;
+}
+
+.sidebar-config-panel .config-description {
+  display: block;
+  margin-left: 0px;
+  margin-top: 3px;
+  line-height: 1.4;
+  font-size: 10px;
+  color: #6c757d;
+  font-weight: 400;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Enhanced Toggle Switch Styling for Sidebar */
+.sidebar-config-panel .config-toggle {
+  width: 36px !important;
+  height: 10px !important;
+  margin: 0;
+  background: #919EAB;
+  border: none;
+  /* border-radius: 20px; */
+  position: relative;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-config-panel .config-toggle:checked {
+  background: linear-gradient(135deg, #154ea147 0%, #154ea15e 100%);
+  /* border-color: #2c3e50; */
+  /* box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(44, 62, 80, 0.3); */
+}
+
+.sidebar-config-panel .config-toggle:focus {
+  /* box-shadow: 0 0 0 2px rgba(44, 62, 80, 0.15); */
+  /* border-color: #2c3e50; */
+  outline: none;
+}
+
+.sidebar-config-panel .config-toggle::before {
+ content: '';
+    position: absolute;
+    top: -5px;
+    left: -1px;
+    width: 18px;
+    height: 18px;
+    background: #D8DADA;
+  border-radius: 50%;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-config-panel .config-toggle:checked::before {
+  background: #154EA1;
+  transform: translateX(20px);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar-config-panel .config-toggle:hover {
+  background: #919EAB;
+  border-color: #adb5bd;
+}
+
+.sidebar-config-panel .config-toggle:checked:hover {
+  background: linear-gradient(135deg, #154ea147 0%, #154ea15e 100%);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1), 0 3px 10px rgba(44, 62, 80, 0.4); 
+}
+
+/* Enhanced Sidebar Configuration Panel Styling */
+.sidebar-config-panel .configuration-panel {
+  /* background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); */
+  /* border: 1px solid #e9ecef; */
+  /* border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+  overflow: hidden; */
+}
+
+
+
+
+
+
+
+.sidebar-config-panel .system-info {
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.sidebar-config-panel .system-info .fw-bold {
+  font-weight: 600;
+  color: #495057;
+
+}
+
+.sidebar-config-panel .system-info small {
+  color: #6c757d;
+  font-size: 12px;
+}
+small {
+  font-size: 12px !important;
+}
+
+/* Mobile responsive styles for sidebar config */
+@media screen and (max-width: 850px) {
+  .sidebar-config-panel {
+    margin: 8px 0;
+  }
+  
+  .sidebar-config-panel .config-body {
+    max-height: 300px;
+  }
+  
+
+  
+  .sidebar-config-panel .config-accordion .accordion-button {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+  
+  .sidebar-config-panel .config-accordion .accordion-body {
+    font-size: 12px;
+  }
+  
+  .sidebar-config-panel .form-check-label {
+    font-size: 12px;
+  }
+}

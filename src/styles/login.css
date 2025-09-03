@@ -1,0 +1,156 @@
+.login-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end; /* move login box to the right */
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  background-image: url('../assets/icons/ai-img.png'); /* 👈 your background image */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  @media only screen and (max-width: 1023px) {
+    flex-direction: column;
+    overflow: auto;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+
+.login-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.login-cred-section {
+  background-color: rgba(255, 255, 255, 0.95); /* transparent white overlay */
+  position: relative;
+  top: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  border-radius: 20px;
+  padding: 50px;
+  margin-right: 60px; /* push it away from right edge */
+  max-height: fit-content;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2); /* soft shadow */
+}
+.login-cred-section { 
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.login-header {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 36px;
+  color: #ffffff;
+}
+
+.login-subheader {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  color: #ffffff;
+}
+
+.login-img {
+  height: 500px;
+  width: 520px;
+  @media only screen and (max-width: 1023px) {
+    height: 350px;
+    width: 370px;
+  }
+  @media only screen and (max-width: 768px) {
+    height: 260px;
+    width: 280px;
+  }
+}
+
+.login-logo {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-slash {
+  color: #1b154c;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.login-logo-text {
+  color: #1b154c;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-content: center;
+  margin: 10px 0 15px 10px;
+}
+
+.login-evoke-genai {
+  color: #1b154c;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.login-logo-name {
+  color: #1b154c;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.login-options {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.welcome-back-login-text {
+  color: #1b154c;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 32px;
+  margin-bottom: 7px;
+}
+.login-logo-image {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.login-with-org-text {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  color: #434345;
+}
+
+.login-option-btn {
+  text-align: center;
+  background-color: #2c3e50;
+  padding: 11px 22px;
+  color: #fff;
+  width: 300px;
+  border: 1px solid #7e82841f;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 20px auto 0;
+}
+
+.login-option-btn:hover,
+.login-option-btn:active,
+.login-selected {
+  background-color: #2c3e50;
+  border: 1px solid #7e82841f;
+  color: #ffffff;
+}

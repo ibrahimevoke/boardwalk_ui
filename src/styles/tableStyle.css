@@ -1,0 +1,37 @@
+.markdown-wrapper {
+  overflow-x: auto;
+  width: 100%;
+  padding-bottom: 4px; /* space below table for scrollbar */
+}
+
+/* Make scrollbar always visible (optional) */
+.markdown-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+
+.markdown-wrapper::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 4px;
+}
+
+.markdown-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.markdown-wrapper table {
+  border-collapse: collapse;
+  min-width: max-content; /* Ensures table grows beyond container if needed */
+  margin-bottom: 15px;
+}
+
+.markdown-wrapper th,
+.markdown-wrapper td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+
+.markdown-wrapper th {
+  background-color: #f9f9f9;
+}
+
