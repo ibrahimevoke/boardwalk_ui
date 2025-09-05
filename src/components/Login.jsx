@@ -13,13 +13,13 @@ import { useNavigate } from "react-router-dom";
 
 const Login = () => {
   const navigate = useNavigate();
-  const { activeAccount, loginRedirect } = useAuth();
+  const { activeAccount, login } = useAuth();
   const [selectedOption, setSelectedOption] = useState("");
 
   const signIn = (val) => {
     setSelectedOption(val);
     if (val === CONTINUE_WITH_AUTHENTICATOR) {
-      loginRedirect();
+      login();
     }
   };
 

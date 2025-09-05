@@ -20,10 +20,7 @@ const AppContent = () => {
       <Routes>
         <Route path="/" element={<Login />}></Route>
         <Route element={<NavbarLayout />}>
-          <Route
-            path="/bwp"
-            element={<ReactWebChatContainer />}
-          ></Route>
+          <Route path="/bwp" element={<ReactWebChatContainer />}></Route>
           <Route path="*" element={<PageNotFound />}></Route>
         </Route>
       </Routes>

@@ -16,7 +16,8 @@ export const msalConfig = {
     authority: `https://login.microsoftonline.com/${import.meta.env.VITE_TENANT_ID}`, // Defaults to "https://login.microsoftonline.com/common"
     redirectUri: "/", // Points to window.location.origin. You must register this URI on Azure Portal/App Registration.
     postLogoutRedirectUri: "/", // Indicates the page to navigate after logout.
-    navigateToLoginRequestUrl: false, // If "true", will navigate back to the original request location before processing the auth code response.
+    navigateToLoginRequestUrl: false, // IMPORTANT: Prevents navigation issues in iframe
+    // // If "true", will navigate back to the original request location before processing the auth code response.
   },
   cache: {
     cacheLocation: "sessionStorage", // Configures cache location. "sessionStorage" is more secure, but "localStorage" gives you SSO between tabs.
@@ -46,6 +47,8 @@ export const msalConfig = {
         }
       },
     },
+    // CRITICAL: Disable redirects in iframe
+    allowRedirectInIframe: false,
   },
 };
 
@@ -66,4 +69,13 @@ export const loginRequest = {
 export const silentRequest = {
   scopes: ["openid", "profile"],
   loginHint: "example@domain.net",
+};
+
+// Helper to detect iframe
+export const isInIframe = () => {
+  try {
+    return window.self !== window.top;
+  } catch {
+    return true;
+  }
 };
